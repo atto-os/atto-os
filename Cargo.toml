@@ -1,0 +1,8 @@
+[package]
+name = "attos"
+version = "0.1.0"
+edition = "2021"
+description = "AttoOS fleet meta crate: revision-pin manifest parsing and validation"
+license = "MIT"
+
+[dependencies]
