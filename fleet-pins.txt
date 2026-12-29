@@ -1,0 +1,35 @@
+# AttoOS fleet revision pins
+#
+# One compatible revision per repository, pinned at integration time
+# (docs/roadmap.md step 6; see docs/REVISION-PINS.md). Every rev is
+# the full SHA of that repo's main HEAD at pin time. Bump a pin
+# deliberately in a PR when that repo's main moves; the atto-os
+# entry is the main HEAD this manifest was published from.
+
+.github = 4149ceb119e5c3cba1cd60aee9080a7647d2f17d
+atto-os = 9148a7767bb18d4ea281bc501ae73778f4fefc21
+atto-os-benchmarks = 775804e2084182704d8703bee33f31ca632bbe63
+atto-os-conformance = a7334c847408dc34a9165942457da1e5215d0616
+atto-os-drivers = de2b11606b3b853ea7a90572c4590f4c80248816
+atto-os-dst = 9a1390395229215f736692218bc5a3a6df7b4041
+atto-os-explorer = bf867ae0fce7ef64f56acad6c1ac033992c184c0
+atto-os-fault-injection = 422a64117074cc92c77d80f12534d0de71874846
+atto-os-fs = d2315f32aec4b7c431277edd291d6b4d6e7283d0
+atto-os-hal = 9a9702c3f74e83aa969a5662a8be6ddf105bda03
+atto-os-hypervisor = 708f8171b6ba90284e0204e49f2688ad23312cb9
+atto-os-kernel = 20e85d73fc18f8871627d086e61deb6335cf5165
+atto-os-net = 13e1de380838da4f1ddce5fb769e25676beda123
+atto-os-observability = bcece782d51c8c9dd45487e3fb9d3a325c513a5e
+atto-os-realtime = 457ad54b3738f9b39fa5e9cc04e62d8cdf15b4fb
+atto-os-replay = e2525c283fd2d92d1d29ed464ed25821b96bbc72
+atto-os-runtime = 682b96d5a37153e92e234259227c5cad85d6bd7e
+atto-os-scheduler = 3bca80ee384d4f8f7e079e212e6cad3ee823b9c0
+atto-os-sdk = 73bcc2c9c49ec906225d7399d9e2cbb70dc3bfc8
+atto-os-services = 149dfda4877989613bd21925f2053f48d8a92873
+atto-os-shell = 6ad50a0ee6806170c578a96651b75354b3ba059c
+atto-os-simulator = 0523bef57c0e833912b054ef8dbdc8f2405d42f0
+atto-os-snapshots = 5d0df80c8adf1d94c3311f8b746e2e6340b1dc50
+atto-os-spec = 382950ab2269a0308cc5ac01a099a7e9ea434794
+atto-os-time = 121c4da905fc4b2ff8b800009da769d0529e504f
+atto-os-verification = aa6700b252d60717b93729e5588438641146bf00
+atto-os-volucro = 948bd6759b2d85c5bfebd9e4db2cb83acd5af1a1

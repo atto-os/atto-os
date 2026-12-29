@@ -38,13 +38,23 @@ repo = rev
   this is the "does the manifest cover the fleet?" check.
 - `to_manifest()` — canonical re-render; `parse(to_manifest(p)) == p`.
 
+## The committed manifest
+
+`fleet-pins.txt` at the repo root is the fleet's actual pin manifest: one
+full 40-char SHA per repository (all 27, sorted by repo name), captured
+from each repo's `main` HEAD at pin time. An integration test in
+`tests/integration.rs` parses it on every CI run and fails if any repo is
+missing, unpinned, duplicated, or pinned to a non-SHA rev. Bump a pin
+deliberately in a PR when that repo's `main` moves; the `atto-os` entry
+is the `main` HEAD the manifest was published from.
+
 ## What is tested
 
 Unit tests in `src/lib.rs` and integration tests in `tests/integration.rs`
 cover: valid manifests, comments/blanks, unpinned entries, duplicates, all
 malformed classes with line numbers, coverage (`missing`), charset
 acceptance/rejection for rev forms (sha, tag, branch), round-trip rendering,
-and the empty-manifest edge.
+and the empty-manifest edge — plus the committed `fleet-pins.txt` itself.
 
 ## What is not yet proven
 

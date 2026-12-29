@@ -73,6 +73,33 @@ fn rev_characters_allow_sha_tag_and_branch_forms() {
 }
 
 #[test]
+fn committed_fleet_pins_cover_all_27_repos_with_full_shas() {
+    // The real manifest, not a fixture: CI parses fleet-pins.txt and
+    // fails if any repo is missing, unpinned, duplicated, or pinned
+    // to anything other than a full 40-char SHA.
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/fleet-pins.txt");
+    let text = std::fs::read_to_string(path).expect("fleet-pins.txt must exist");
+    let pins = RevisionPins::parse(&text).expect("fleet-pins.txt must parse");
+    assert_eq!(pins.len(), 27, "one pin per fleet repo");
+    assert!(pins.is_fully_pinned());
+    assert!(pins.unpinned().is_empty());
+    for entry in pins.entries() {
+        let rev = entry.rev.as_deref().expect("every pin carries a rev");
+        assert_eq!(rev.len(), 40, "{} rev must be a full SHA", entry.repo);
+        assert!(
+            rev.chars().all(|c| c.is_ascii_hexdigit()),
+            "{} rev must be hex: {rev}",
+            entry.repo
+        );
+    }
+    // Sorted by repo name, as generated.
+    let repos: Vec<&str> = pins.repos().collect();
+    let mut sorted = repos.clone();
+    sorted.sort_unstable();
+    assert_eq!(repos, sorted);
+}
+
+#[test]
 fn rev_rejects_whitespace_and_punctuation_outside_charset() {
     for bad in ["a = has space", "a = semi;colon", "a = quote\"x"] {
         assert!(
